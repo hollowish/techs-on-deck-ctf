@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to SecureBank - Your trusted online banking solution">
+    <meta name="author" content="SecureBank Development Team">
+    <!-- FLAG{v13w_s0urc3_1s_p0w3rful} -->
+    <title>SecureBank - Online Banking Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 450px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo h1 {
+            color: #1e3c72;
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+        
+        .logo p {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        h2 {
+            color: #333;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+        
+        .login-button {
+            width: 100%;
+            padding: 12px;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .login-button:hover {
+            background: #2a5298;
+        }
+        
+        .links {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .links a {
+            color: #1e3c72;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        .links a:hover {
+            text-decoration: underline;
+        }
+        
+        .security-notice {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 25px;
+            font-size: 0.85em;
+            color: #666;
+        }
+        
+        .security-notice strong {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>🏦 SecureBank</h1>
+            <p>Banking Made Simple & Secure</p>
+        </div>
+        
+        <h2>Login to Your Account</h2>
+        
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            
+            <button type="submit" class="login-button">Login</button>
+        </form>
+        
+        <div class="links">
+            <a href="#">Forgot Password?</a>
+            <a href="#">Create Account</a>
+        </div>
+        
+        <div class="security-notice">
+            <strong>Security Notice:</strong> Your security is our top priority. 
+            We use industry-standard encryption to protect your data. 
+            Never share your password with anyone.
+        </div>
+    </div>
+    
+    <!-- Development Note: Remember to remove debug flag before production! -->
+    <!-- TODO: Update authentication system -->
+    <!-- API Key (deprecated): sk_test_51234567890abcdef -->
+    
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            alert('This is a demonstration page for CTF Challenge 3.\n\nLook through the HTML source code to find the hidden flag!');
+            return false;
+        }
+        
+        // Legacy admin function - DO NOT USE
+        function debugMode() {
+            console.log("Debug mode activated");
+            console.log("Admin panel: /admin/dashboard");
+        }
+    </script>
+    
+    <!-- Hidden div for future feature -->
+    <div style="display: none;" id="admin-panel" class="hidden-admin">
+        <p>Admin Panel Access</p>
+        <!-- Future implementation -->
+    </div>
+    
+    <!-- 
+        ====================================
+        DEVELOPMENT NOTES - REMOVE LATER
+        ====================================
+        Database: mysql://localhost:3306/securebank
+        Admin credentials: admin / P@ssw0rd123
+        ====================================
+    -->
+</body>
+</html>

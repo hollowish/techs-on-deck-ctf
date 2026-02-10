@@ -1,0 +1,171 @@
+╔══════════════════════════════════════════════════════════════════╗
+║           🚀 USB DEPLOYMENT - SIMPLE INSTRUCTIONS                ║
+║           For 4 Computers Booting Kali from USB                  ║
+╚══════════════════════════════════════════════════════════════════╝
+
+📦 WHAT TO COPY TO USB (8 Files)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Create a folder called "CTF_Platform" on your USB with:
+
+    ✓ COMPLETE_INSTALL.sh                    ← RUN THIS ONE!
+    ✓ ctf_web_app_custom.py
+    ✓ template_index.html
+    ✓ template_challenge_custom.html
+    ✓ vulnerable_website.html
+    ✓ vulnerable_web_server.py
+    ✓ kpop_demon_hunters_metadata.jpg       ← Your stego image
+    ✓ landmark_challenge.jpg                ← Your OSINT image
+
+
+⚠️  BEFORE COPYING TO USB - CUSTOMIZE THIS FILE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Edit: ctf_web_app_custom.py
+
+Line 56:  Change GPS coordinates to YOUR landmark
+Line 57-62:  Change answers to YOUR landmark info
+
+Example:
+    "flag": "48.8584,2.2945",          # Eiffel Tower GPS
+    "research_questions": {
+        "year": "1889",                # When completed
+        "architect": "Gustave Eiffel", # Designer
+        "city": "Paris",               # City
+        "nickname": "Iron Lady"        # Nickname
+    }
+
+
+📋 ON EACH COMPUTER (Repeat 4 Times)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1: Boot Kali from USB
+
+Step 2: Copy files to computer
+    
+    cp -r /media/usb-path/CTF_Platform ~/
+    cd ~/CTF_Platform
+
+Step 3: Run installer (takes ~3-4 minutes)
+    
+    chmod +x COMPLETE_INSTALL.sh
+    sudo ./COMPLETE_INSTALL.sh
+    
+    Wait for "Installation Complete!"
+
+Step 4: Start servers (need 2 terminals)
+    
+    Terminal 1:
+        su - ctfplayer
+        Password: ctfplayer
+        ~/start_ctf_interface.sh
+    
+    Terminal 2:
+        su - ctfplayer
+        Password: ctfplayer
+        ~/start_challenge3_website.sh
+
+Step 5: Open Firefox
+    
+    Navigate to: http://localhost:5000
+
+
+⏱️  TIME: ~5 minutes per computer
+
+
+✅ VERIFICATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+After installation, check:
+
+    ✓ Can login: ctfplayer / ctfplayer
+    ✓ http://localhost:5000 shows 4 challenges
+    ✓ http://localhost:8080 shows vulnerable website
+    ✓ Challenge 2 shows your landmark image
+    ✓ Challenge 4 shows your steganography image
+
+
+🎓 FOR STUDENTS - QUICK START
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Login: ctfplayer / ctfplayer
+
+Both servers should already be running.
+
+Open Firefox: http://localhost:5000
+
+Challenges:
+    1. Directory Traversal (100 pts) - Use terminal
+    2. OSINT Location (200 pts)      - Google + research
+    3. Web Exploitation (100 pts)    - View source (F12)
+    4. Steganography (150 pts)       - exiftool command
+
+Total: 550 points
+
+
+🔧 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Problem: Images don't show on web
+Fix: Make sure they're in the CTF_Platform folder with COMPLETE_INSTALL.sh
+
+Problem: Can't login as ctfplayer
+Fix: Password is "ctfplayer" not "ctfplayer123"
+
+Problem: Port already in use
+Fix: sudo fuser -k 5000/tcp
+
+Problem: Flask error
+Fix: Ignore if Flask already installed, it will skip that step
+
+
+📞 QUICK REFERENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Username: ctfplayer
+Password: ctfplayer
+
+Main Interface:   http://localhost:5000
+Challenge 3 Site: http://localhost:8080
+
+Start Servers:
+    Terminal 1: su - ctfplayer && ~/start_ctf_interface.sh
+    Terminal 2: su - ctfplayer && ~/start_challenge3_website.sh
+
+Stop Servers:
+    CTRL+C in each terminal
+
+
+✨ WHAT'S DIFFERENT FROM STANDARD VERSION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Password is simpler: ctfplayer (not ctfplayer123)
+✓ Uses your custom steganography image
+✓ Shows image on Challenge 4 webpage
+✓ Enhanced OSINT: 4 bonus research questions
+✓ OSINT now worth 200 points (was 150)
+✓ Shows your custom landmark on Challenge 2
+✓ Total points: 550 (was 500)
+
+
+🎯 DEPLOYMENT CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Before Event:
+    [ ] All 8 files on USB
+    [ ] ctf_web_app_custom.py customized
+    [ ] Tested on 1 computer
+    [ ] Backup USB ready
+
+On Event Day (Per Computer):
+    [ ] Boot Kali USB
+    [ ] Copy CTF_Platform folder
+    [ ] Run COMPLETE_INSTALL.sh
+    [ ] Start both servers
+    [ ] Test http://localhost:5000
+    [ ] Test one challenge submission
+
+
+═══════════════════════════════════════════════════════════════════
+
+That's it! Simple deployment for all 4 computers! 🚀

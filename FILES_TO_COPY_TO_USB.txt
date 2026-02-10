@@ -1,0 +1,88 @@
+═══════════════════════════════════════════════════════════════
+          📦 COPY THESE FILES TO USB DRIVE
+═══════════════════════════════════════════════════════════════
+
+Create a folder called "CTF_Platform" on your USB.
+Copy ALL these files into that folder:
+
+REQUIRED FILES (8):
+═══════════════════════════════════════════════════════════════
+
+1. COMPLETE_INSTALL.sh ⭐⭐⭐
+   └─ THE MAIN INSTALLER - RUN THIS ON EACH COMPUTER
+
+2. ctf_web_app_custom.py
+   └─ Web application with all customizations
+   
+3. template_index.html
+   └─ Homepage template
+
+4. template_challenge_custom.html
+   └─ Challenge page template with research questions
+
+5. vulnerable_website.html
+   └─ Challenge 3 website
+
+6. vulnerable_web_server.py
+   └─ Challenge 3 server
+
+7. kpop_demon_hunters_metadata.jpg 🖼️
+   └─ YOUR STEGANOGRAPHY IMAGE
+   └─ MUST BE IN SAME FOLDER!
+
+8. landmark_challenge.jpg 🖼️
+   └─ YOUR OSINT LANDMARK IMAGE  
+   └─ MUST BE IN SAME FOLDER!
+
+
+OPTIONAL DOCUMENTATION (2):
+═══════════════════════════════════════════════════════════════
+
+9. DEPLOYMENT_INSTRUCTIONS.txt
+   └─ Simple deployment steps
+
+10. DEPLOYMENT_PACKAGE.md
+    └─ Complete deployment guide
+
+
+═══════════════════════════════════════════════════════════════
+
+YOUR USB STRUCTURE SHOULD LOOK LIKE:
+
+USB_Drive/
+└── CTF_Platform/
+    ├── COMPLETE_INSTALL.sh
+    ├── ctf_web_app_custom.py
+    ├── template_index.html
+    ├── template_challenge_custom.html
+    ├── vulnerable_website.html
+    ├── vulnerable_web_server.py
+    ├── kpop_demon_hunters_metadata.jpg
+    ├── landmark_challenge.jpg
+    ├── DEPLOYMENT_INSTRUCTIONS.txt (optional)
+    └── DEPLOYMENT_PACKAGE.md (optional)
+
+
+═══════════════════════════════════════════════════════════════
+
+⚠️  BEFORE COPYING TO USB:
+
+Edit ctf_web_app_custom.py and customize:
+- Line 56: Your GPS coordinates
+- Lines 57-62: Your research answers
+
+
+═══════════════════════════════════════════════════════════════
+
+✅ QUICK TEST BEFORE EVENT:
+
+1. Copy folder to one computer
+2. Run: sudo ./COMPLETE_INSTALL.sh
+3. Start servers
+4. Test http://localhost:5000
+5. Try submitting one flag
+
+If it works, you're ready for all 4 computers!
+
+
+═══════════════════════════════════════════════════════════════

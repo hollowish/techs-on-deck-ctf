@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTF Challenge Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .scoreboard {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .score-item {
+            text-align: center;
+        }
+        
+        .score-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .score-label {
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .challenge-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .challenge-card.solved {
+            border: 3px solid #4caf50;
+            position: relative;
+        }
+        
+        .challenge-card.solved::after {
+            content: "✓ SOLVED";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #4caf50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .challenge-category {
+            color: #667eea;
+            font-size: 0.9em;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        .challenge-name {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .challenge-points {
+            background: #f0f0f0;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .reset-button {
+            background: #ff5252;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        
+        .reset-button:hover {
+            background: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏴 CTF Challenge Platform</h1>
+            <p class="subtitle">Capture The Flag - Test Your Cybersecurity Skills</p>
+        </header>
+        
+        <div class="scoreboard" id="scoreboard">
+            <div class="score-item">
+                <div class="score-value" id="total-points">0</div>
+                <div class="score-label">Total Points</div>
+            </div>
+            <div class="score-item">
+                <div class="score-value" id="solved-count">0 / {{ challenges|length }}</div>
+                <div class="score-label">Challenges Solved</div>
+            </div>
+        </div>
+        
+        <div class="challenges-grid">
+            {% for challenge_id, challenge in challenges.items() %}
+            <a href="/challenge/{{ challenge_id }}" class="challenge-card" id="card-{{ challenge_id }}">
+                <div class="challenge-category">{{ challenge.category }}</div>
+                <div class="challenge-name">{{ challenge.name }}</div>
+                <div class="challenge-points">{{ challenge.points }} points</div>
+            </a>
+            {% endfor %}
+        </div>
+        
+        <div style="text-align: center;">
+            <button class="reset-button" onclick="resetProgress()">Reset Progress</button>
+        </div>
+        
+        <div class="footer">
+            <p>Good luck, hacker! 🔐</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Remember: All challenges are designed for learning. Have fun!</p>
+        </div>
+    </div>
+    
+    <script>
+        // Update scoreboard
+        function updateScoreboard() {
+            fetch('/api/scoreboard')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('total-points').textContent = data.total_points;
+                    document.getElementById('solved-count').textContent = 
+                        data.solved_count + ' / ' + data.total_challenges;
+                    
+                    // Mark solved challenges
+                    data.solved_challenges.forEach(challengeId => {
+                        const card = document.getElementById('card-' + challengeId);
+                        if (card) {
+                            card.classList.add('solved');
+                        }
+                    });
+                });
+        }
+        
+        // Reset progress
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                fetch('/api/reset', { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        alert(data.message);
+                        location.reload();
+                    });
+            }
+        }
+        
+        // Load scoreboard on page load
+        window.addEventListener('load', updateScoreboard);
+    </script>
+</body>
+</html>
